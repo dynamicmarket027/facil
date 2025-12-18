@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PisoFácil.net - Grupo Inversor Ideal Para Ti</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #7a6b3a;
+            --primary-dark: #5c5029;
+            --primary-light: #9a8b5a;
+            --text-dark: #333;
+            --text-light: #fff;
+            --bg-dark: #6b5f3d;
+            --bg-light: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            padding: 15px 0;
+            position: sticky;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon{
+        width: 160px;   /* ajusta a tu gusto */
+        height: auto;   /* mantiene proporción */
+        display: block;
+        }
+
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .logo-text span {
+            color: var(--primary-color);
+        }
+
+        .logo-subtitle {
+            font-size: 8px;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+            display: block;
+            margin-top: -5px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-vender {
+            background: var(--primary-color);
+            color: #fff !important;
+            padding: 10px 20px;
+            border-radius: 4px;
+            transition: background 0.3s !important;
+        }
+
+        .btn-vender:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+        margin-top: 0;
+        position: relative;
+        height: auto;        /* clave: sin altura fija */
+        overflow: visible;   /* clave: no recortar */
+        }
+
+        .hero-image {
+        width: 100%;
+        height: auto;        /* clave: mantiene proporción */
+        display: block;      /* evita el “hueco” de inline images */
+        }
+
+
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            padding-left: 8%;
+            max-width: 600px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--primary-color);
+            font-weight: 400;
+        }
+
+        .hero-logo {
+            position: absolute;
+            bottom: 30px;
+            right: 50px;
+        }
+
+        .hero-logo-img {
+            height: 80px;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: #fff;
+            padding: 40px 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .search-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-select {
+            padding: 12px 35px 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #666;
+            background: #fff;
+            cursor: pointer;
+            min-width: 160px;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+        }
+
+        .search-input {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            min-width: 150px;
+        }
+
+        .search-btn {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Featured Properties */
+        .featured-section {
+            padding: 0 30px 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .featured-header {
+            background: var(--bg-dark);
+            color: #fff;
+            padding: 15px 30px;
+            margin-bottom: 40px;
+        }
+
+        .featured-title {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .property-card {
+            background: #fff;
+            border-radius: 0;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .property-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .property-price {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            padding: 8px 15px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .property-info {
+            padding: 20px;
+        }
+
+        .property-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .property-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .property-detail {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Work With Us Section */
+        .work-section {
+            position: relative;
+            padding: 80px 30px;
+            text-align: center;
+            background: linear-gradient(rgba(60, 60, 60, 0.85), rgba(60, 60, 60, 0.85)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23555" width="100" height="100"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .work-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(70, 70, 70, 0.9);
+        }
+
+        .work-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .work-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .work-title span {
+            color: var(--primary-light);
+        }
+
+        .work-description {
+            color: #ccc;
+            font-size: 15px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .btn-terms {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: background 0.3s;
+        }
+
+        .btn-terms:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-dark);
+            color: #fff;
+            padding: 50px 30px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-contact h4 {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .footer-contact p {
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+
+        .footer-contact a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .footer-contact .office-title {
+            color: #fff;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .footer-contact .icon {
+            margin-right: 10px;
+        }
+
+        .footer-properties {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .footer-property {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .footer-property img {
+            width: 60px;
+            height: 45px;
+            object-fit: cover;
+        }
+
+        .footer-property-info {
+            font-size: 12px;
+        }
+
+        .footer-property-title {
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .footer-property-price {
+            color: var(--primary-light);
+        }
+
+        .footer-nav {
+            text-align: right;
+        }
+
+        .footer-nav a {
+            display: block;
+            color: #ddd;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .properties-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .footer-nav {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-select,
+            .search-input {
+                width: 100%;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-properties {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <!-- <svg class="logo-icon" viewBox="0 0 50 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 30 L25 10 L45 30" stroke="#7a6b3a" stroke-width="2" fill="none"/>
+                    <path d="M10 30 L10 18 L25 5 L40 18 L40 30" stroke="#7a6b3a" stroke-width="1.5" fill="none"/>
+                </svg> -->
+                <img
+                src="logo-pisofacil.png"
+                alt="PisoFácil.net"
+                class="logo-icon"
+                />
+<!-- 
+                <div>
+                    <span class="logo-text">Piso<span>Fácil</span>.net</span>
+                    <span class="logo-subtitle">GRUPO INVERSOR IDEAL PARA TI</span>
+                </div> -->
+            </a>
+            <nav class="nav">
+                <a href="#">Inicio</a>
+                <a href="#">Nuestra Esencia</a>
+                <a href="#">Blog</a>
+                <a href="#">Servicios</a>
+                <a href="#">Contacto</a>
+                <a href="#">Quiero comprar</a>
+                <a href="#" class="btn-vender">Quiero vender</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="hero-family.png" alt="Familia feliz con llaves de su nueva casa" class="hero-image">
+        <!-- <div class="hero-overlay">
+            <div class="hero-content">
+                <h1 class="hero-title">¿CUÁNTO VALE MI CASA?</h1>
+                <p class="hero-subtitle">Pincha aquí y averígualo al instante ¡gratis!</p>
+            </div>
+        </div>
+        <div class="hero-logo">
+            <svg class="hero-logo-img" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 55 L70 20 L110 55" stroke="#c4a84b" stroke-width="2" fill="none"/>
+                <text x="20" y="70" font-family="Playfair Display, serif" font-size="24" fill="#c4a84b">Piso</text>
+                <text x="65" y="70" font-family="Playfair Display, serif" font-size="24" fill="#c4a84b" font-weight="600">Fácil</text>
+                <text x="125" y="70" font-family="Playfair Display, serif" font-size="24" fill="#c4a84b">.net</text>
+                <text x="20" y="78" font-family="Open Sans, sans-serif" font-size="6" fill="#c4a84b" letter-spacing="1">GRUPO INVERSOR IDEAL PARA TI</text>
+            </svg>
+        </div> -->
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <h3 class="search-title">BUSCADOR RÁPIDO DE INMUEBLES</h3>
+        <form class="search-form">
+            <select class="search-select">
+                <option>Venta (28)</option>
+                <option>Alquiler</option>
+            </select>
+            <select class="search-select">
+                <option>Todas las provincias</option>
+                <option>Madrid</option>
+                <option>Toledo</option>
+            </select>
+            <select class="search-select">
+                <option>Todas las localidades</option>
+                <option>Parla</option>
+                <option>Leganés</option>
+                <option>Madrid</option>
+            </select>
+            <select class="search-select">
+                <option>Tipos</option>
+                <option>Piso</option>
+                <option>Casa</option>
+                <option>Chalet</option>
+            </select>
+            <select class="search-select">
+                <option>Subtipo</option>
+            </select>
+            <input type="text" class="search-input" placeholder="Referencia">
+            <button type="submit" class="search-btn">BUSCAR</button>
+        </form>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="featured-section">
+        <div class="featured-header">
+            <h2 class="featured-title">VIVIENDAS DESTACADAS</h2>
+        </div>
+        <div class="properties-grid" id="properties-grid">
+            <!-- Properties will be loaded here dynamically -->
+        </div>
+    </section>
+
+    <!-- Work With Us Section -->
+    <section class="work-section">
+        <div class="work-content">
+            <h2 class="work-title">¡TRABAJA CON NOSOTROS! GANA <span>1.500€</span> POR TU RECOMENDACIÓN.</h2>
+            <p class="work-description">
+                Preséntanos a alguien que esté interesado en vender su vivienda y en cuanto se firme la compraventa ¡1.500€ serán tuyos como agradecimiento por tu confianza.
+            </p>
+            <a href="#" class="btn-terms">TERMINOS Y CONDICIONES</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-contact">
+                <p>685494971 - 648278538</p>
+                <p><a href="mailto:info@pisofacil.net">info@pisofacil.net</a></p>
+                
+                <p class="office-title">OFICINA</p>
+                <p><span class="icon">📍</span>C/ Pinto, 52, 28980, Parla - Madrid</p>
+                <p><span class="icon">📞</span>685494971 - 648278538</p>
+                <p><span class="icon">✉</span><a href="mailto:juancarlosmedina@pisofacil.net">juancarlosmedina@pisofacil.net</a></p>
+            </div>
+            
+            <div class="footer-properties" id="footer-properties">
+                <!-- Footer properties will be loaded here dynamically -->
+            </div>
+            
+            <nav class="footer-nav">
+                <a href="#">Inicio</a>
+                <a href="#">Nuestra Esencia</a>
+                <a href="#">Servicios</a>
+                <a href="#">Contacto</a>
+                <a href="#">Quiero comprar</a>
+                <a href="#">Quiero vender</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        // Property data - Easy to modify and add new properties
+        const properties = [
+            {
+                id: 1,
+                title: "Piso en Leganés",
+                price: "259.000 €",
+                image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
+                useful_area: "65 m² (útiles)",
+                built_area: "70 m² (constr...)",
+                bedrooms: "3 dormitorios",
+                bathrooms: "1 baño",
+                heating: "Calefacción",
+                ac: "Aire acondici..."
+            },
+            {
+                id: 2,
+                title: "Casa en Parla",
+                price: "227.000 €",
+                image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=300&fit=crop",
+                useful_area: "70 m² (útiles)",
+                built_area: "73 m² (constr...)",
+                bedrooms: "3 dormitorios",
+                bathrooms: "1 baño",
+                heating: "Calefacción",
+                ac: "Aire acondici..."
+            },
+            {
+                id: 3,
+                title: "Chalet en Serranillos del Valle",
+                price: "359.900 €",
+                image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=300&fit=crop",
+                useful_area: "220 m² (útiles)",
+                built_area: "228 m² (cons...)",
+                bedrooms: "3 dormitorios",
+                bathrooms: "1 baño",
+                plot: "754 m² (parc...)",
+                garage: "1 garaje"
+            }
+        ];
+
+        // Footer properties data
+        const footerProperties = [
+            { title: "Casa en Parla", price: "227.000 €", image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=100&h=75&fit=crop" },
+            { title: "Piso en Parla Venta Parla - Reyes", price: "168.000 €", image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=100&h=75&fit=crop" },
+            { title: "Chalet en Ugena", price: "339.900 €", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=100&h=75&fit=crop" },
+            { title: "Piso en Parla", price: "235.000 €", image: "https://images.unsplash.com/photo-1560185127-6a8c6f9c6c4c?w=100&h=75&fit=crop" },
+            { title: "Piso en Madrid", price: "136.000 €", image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=100&h=75&fit=crop" },
+            { title: "Piso en Madrid", price: "700.000 €", image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=100&h=75&fit=crop" },
+            { title: "Casa en Parla", price: "179.900 €", image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=100&h=75&fit=crop" },
+            { title: "Piso en Madrid", price: "386.000 €", image: "https://images.unsplash.com/photo-1560185127-6a8c6f9c6c4c?w=100&h=75&fit=crop" },
+            { title: "Chalet en Serranillos del Valle", price: "359.900 €", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=100&h=75&fit=crop" },
+            { title: "Parcela Urbanizable en Cubas de la Sagra", price: "150.000 €", image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=100&h=75&fit=crop" }
+        ];
+
+        // Render featured properties
+        function renderProperties() {
+            const grid = document.getElementById('properties-grid');
+            grid.innerHTML = properties.map(property => `
+                <div class="property-card">
+                    <div class="property-image">
+                        <img src="${property.image}" alt="${property.title}">
+                        <div class="property-price">${property.price}</div>
+                    </div>
+                    <div class="property-info">
+                        <h3 class="property-title">${property.title}</h3>
+                        <div class="property-details">
+                            <span class="property-detail">${property.useful_area}</span>
+                            <span class="property-detail">${property.built_area || property.plot}</span>
+                            <span class="property-detail">${property.bedrooms}</span>
+                            <span class="property-detail">${property.bathrooms}</span>
+                            <span class="property-detail">${property.heating || ''}</span>
+                            <span class="property-detail">${property.ac || property.garage || ''}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render footer properties
+        function renderFooterProperties() {
+            const footer = document.getElementById('footer-properties');
+            footer.innerHTML = footerProperties.map(property => `
+                <div class="footer-property">
+                    <img src="${property.image}" alt="${property.title}">
+                    <div class="footer-property-info">
+                        <div class="footer-property-title">${property.title}</div>
+                        <div class="footer-property-price">${property.price}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProperties();
+            renderFooterProperties();
+        });
+    </script>
+</body>
+</html>
