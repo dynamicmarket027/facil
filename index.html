@@ -55,11 +55,10 @@
         }
 
         .logo-icon{
-        width: 160px;   /* ajusta a tu gusto */
-        height: auto;   /* mantiene proporción */
+        width: 160px;
+        height: auto;
         display: block;
         }
-
 
         .logo-text {
             font-family: 'Playfair Display', serif;
@@ -114,17 +113,15 @@
         .hero {
         margin-top: 0;
         position: relative;
-        height: auto;        /* clave: sin altura fija */
-        overflow: visible;   /* clave: no recortar */
+        height: auto;
+        overflow: visible;
         }
 
         .hero-image {
         width: 100%;
-        height: auto;        /* clave: mantiene proporción */
-        display: block;      /* evita el “hueco” de inline images */
+        height: auto;
+        display: block;
         }
-
-
 
         .hero-overlay {
             position: absolute;
@@ -519,6 +516,374 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* ============================================
+           CHATBOT STYLES
+           ============================================ */
+        
+        /* Botón flotante del chatbot */
+        .chatbot-trigger {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B4513 0%, #6B3410 100%);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(139, 69, 19, 0.4);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: pulse-ring 2s infinite;
+        }
+
+        .chatbot-trigger:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 25px rgba(139, 69, 19, 0.5);
+        }
+
+        .chatbot-trigger-icon {
+            font-size: 28px;
+            color: white;
+        }
+
+        /* Indicador de mensaje sin leer */
+        .chatbot-notification {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 24px;
+            height: 24px;
+            background: #e74c3c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            border: 2px solid white;
+            animation: bounce-notification 1s ease infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(139, 69, 19, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(139, 69, 19, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(139, 69, 19, 0);
+            }
+        }
+
+        @keyframes bounce-notification {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* Ventana del chat */
+        .chatbot-window {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            width: 380px;
+            height: 550px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 9998;
+            animation: slideUp 0.4s ease;
+            border: 1px solid #e0e0e0;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Header del chat */
+        .chat-header {
+            background: linear-gradient(135deg, #8B4513 0%, #6B3410 100%);
+            color: #fff;
+            text-align: center;
+            padding: 18px 15px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-header-avatar {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .chat-close-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .chat-close-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Área de mensajes */
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            background: #fafafa;
+        }
+
+        .chat-bubble {
+            max-width: 85%;
+            padding: 12px 16px;
+            margin: 6px 0;
+            border-radius: 18px;
+            line-height: 1.5;
+            animation: fadeInBubble 0.3s ease;
+            font-size: 14px;
+        }
+
+        @keyframes fadeInBubble {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-bubble.bot {
+            background: #fff;
+            align-self: flex-start;
+            border-top-left-radius: 4px;
+            color: #333;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .chat-bubble.user {
+            background: linear-gradient(135deg, #8B4513 0%, #6B3410 100%);
+            color: #fff;
+            align-self: flex-end;
+            border-top-right-radius: 4px;
+        }
+
+        /* Área de opciones */
+        .chat-options {
+            border-top: 1px solid #eee;
+            background: #fff;
+            padding: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .chat-option-btn {
+            background: linear-gradient(135deg, #8B4513 0%, #6B3410 100%);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .chat-option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+        }
+
+        /* Input de texto */
+        .chat-input-container {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+            background: #fff;
+            gap: 8px;
+        }
+
+        .chat-text-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .chat-text-input:focus {
+            border-color: #8B4513;
+        }
+
+        .chat-send-btn {
+            background: linear-gradient(135deg, #8B4513 0%, #6B3410 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .chat-error-message {
+            color: #d32f2f;
+            font-size: 12px;
+            text-align: center;
+            padding: 5px;
+        }
+
+        /* Multi-select */
+        .chat-multi-select-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .chat-multi-select-btn {
+            background: linear-gradient(135deg, #8B4513 0%, #6B3410 100%);
+            color: #fff;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 13px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .chat-multi-select-btn.selected {
+            background: linear-gradient(135deg, #6B3410 0%, #4A2A0C 100%);
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 2px #8B4513;
+        }
+
+        .chat-multi-select-btn:hover {
+            opacity: 0.9;
+        }
+
+        .chat-send-selection-btn {
+            background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            align-self: flex-end;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+
+        .chat-send-selection-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .chat-no-options {
+            color: #999;
+            text-align: center;
+            font-size: 13px;
+            padding: 10px;
+        }
+
+        /* Scrollbar del chat */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #aaa;
+        }
+
+        /* Responsive para el chatbot */
+        @media (max-width: 480px) {
+            .chatbot-window {
+                width: calc(100% - 20px);
+                right: 10px;
+                bottom: 90px;
+                height: calc(100vh - 120px);
+                max-height: 500px;
+            }
+
+            .chatbot-trigger {
+                width: 58px;
+                height: 58px;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -526,20 +891,11 @@
     <header class="header">
         <div class="header-container">
             <a href="#" class="logo">
-                <!-- <svg class="logo-icon" viewBox="0 0 50 35" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M5 30 L25 10 L45 30" stroke="#7a6b3a" stroke-width="2" fill="none"/>
-                    <path d="M10 30 L10 18 L25 5 L40 18 L40 30" stroke="#7a6b3a" stroke-width="1.5" fill="none"/>
-                </svg> -->
                 <img
                 src="logo-pisofacil.png"
                 alt="PisoFácil.net"
                 class="logo-icon"
                 />
-<!-- 
-                <div>
-                    <span class="logo-text">Piso<span>Fácil</span>.net</span>
-                    <span class="logo-subtitle">GRUPO INVERSOR IDEAL PARA TI</span>
-                </div> -->
             </a>
             <nav class="nav">
                 <a href="#">Inicio</a>
@@ -556,21 +912,6 @@
     <!-- Hero Section -->
     <section class="hero">
         <img src="hero-family.png" alt="Familia feliz con llaves de su nueva casa" class="hero-image">
-        <!-- <div class="hero-overlay">
-            <div class="hero-content">
-                <h1 class="hero-title">¿CUÁNTO VALE MI CASA?</h1>
-                <p class="hero-subtitle">Pincha aquí y averígualo al instante ¡gratis!</p>
-            </div>
-        </div>
-        <div class="hero-logo">
-            <svg class="hero-logo-img" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M30 55 L70 20 L110 55" stroke="#c4a84b" stroke-width="2" fill="none"/>
-                <text x="20" y="70" font-family="Playfair Display, serif" font-size="24" fill="#c4a84b">Piso</text>
-                <text x="65" y="70" font-family="Playfair Display, serif" font-size="24" fill="#c4a84b" font-weight="600">Fácil</text>
-                <text x="125" y="70" font-family="Playfair Display, serif" font-size="24" fill="#c4a84b">.net</text>
-                <text x="20" y="78" font-family="Open Sans, sans-serif" font-size="6" fill="#c4a84b" letter-spacing="1">GRUPO INVERSOR IDEAL PARA TI</text>
-            </svg>
-        </div> -->
     </section>
 
     <!-- Search Section -->
@@ -637,7 +978,7 @@
                 <p class="office-title">OFICINA</p>
                 <p><span class="icon">📍</span>C/ Pinto, 52, 28980, Parla - Madrid</p>
                 <p><span class="icon">📞</span>685494971 - 648278538</p>
-                <p><span class="icon">✉</span><a href="mailto:juancarlosmedina@pisofacil.net">juancarlosmedina@pisofacil.net</a></p>
+                <p><span class="icon">✉</span><a href="mailto:info@pisofacil.net">info@pisofacil.net</a></p>
             </div>
             
             <div class="footer-properties" id="footer-properties">
@@ -655,8 +996,44 @@
         </div>
     </footer>
 
+    <!-- ============================================
+         CHATBOT WIDGET
+         ============================================ -->
+    
+    <!-- Botón flotante del chatbot -->
+    <button class="chatbot-trigger" id="chatbot-trigger" aria-label="Abrir chat">
+        <span class="chatbot-trigger-icon">💬</span>
+        <span class="chatbot-notification" id="chatbot-notification">1</span>
+    </button>
+
+    <!-- Ventana del chat -->
+    <div class="chatbot-window" id="chatbot-window">
+        <div class="chat-header">
+            <div class="chat-header-title">
+                <div class="chat-header-avatar">🏡</div>
+                <div>
+                    <div>Andrés - Asesor</div>
+                    <div style="font-size: 11px; font-weight: 400; opacity: 0.8;">En línea</div>
+                </div>
+            </div>
+            <button class="chat-close-btn" id="chat-close-btn">✕</button>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-options" id="chat-options"></div>
+    </div>
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
     <script>
-        // Property data - Easy to modify and add new properties
+        // Inicializar EmailJS
+        (function(){
+            emailjs.init("RtZQpmgQl-arsz0Vi");
+        })();
+
+        // ============================================
+        // PROPIEDADES DE LA WEB
+        // ============================================
         const properties = [
             {
                 id: 1,
@@ -696,7 +1073,6 @@
             }
         ];
 
-        // Footer properties data
         const footerProperties = [
             { title: "Casa en Parla", price: "227.000 €", image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=100&h=75&fit=crop" },
             { title: "Piso en Parla Venta Parla - Reyes", price: "168.000 €", image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=100&h=75&fit=crop" },
@@ -710,7 +1086,6 @@
             { title: "Parcela Urbanizable en Cubas de la Sagra", price: "150.000 €", image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=100&h=75&fit=crop" }
         ];
 
-        // Render featured properties
         function renderProperties() {
             const grid = document.getElementById('properties-grid');
             grid.innerHTML = properties.map(property => `
@@ -734,7 +1109,6 @@
             `).join('');
         }
 
-        // Render footer properties
         function renderFooterProperties() {
             const footer = document.getElementById('footer-properties');
             footer.innerHTML = footerProperties.map(property => `
@@ -748,11 +1122,610 @@
             `).join('');
         }
 
-        // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
-            renderProperties();
-            renderFooterProperties();
+        renderProperties();
+        renderFooterProperties();
+
+        // ============================================
+        // CHATBOT LOGIC
+        // ============================================
+        
+        const chatDiagram = {
+            start: {
+                message: "¡Hola! 👋 Soy tu asistente inmobiliario. ¿Qué te gustaría hacer hoy?",
+                options: {
+                    "Quiero Comprar": "comprar_tipo_inmueble",
+                    "Quiero Vender": "vender_inicio",
+                    "Tengo una pregunta": "pregunta_escribir"
+                }
+            },
+
+            // ----- SECCIÓN PREGUNTAS -----
+            pregunta_escribir: {
+                message: "Escribe tu pregunta:",
+                input: true,
+                field: "pregunta"
+            },
+            pregunta_recibida: {
+                message: "✅ Hemos recibido tu pregunta. Para poder ayudarte mejor, necesitamos algunos datos de contacto.",
+                next: "pregunta_nombre"
+            },
+            pregunta_nombre: {
+                message: "Por favor, escribe tu nombre y apellido:",
+                input: true,
+                field: "nombre"
+            },
+            pregunta_email: {
+                message: "📧 Ahora tu email:",
+                input: true,
+                field: "email"
+            },
+            pregunta_telefono: {
+                message: "📞 Por último, tu teléfono:",
+                input: true,
+                field: "telefono"
+            },
+            pregunta_final: {
+                message: "¡Gracias! Hemos recibido tus datos. Nos pondremos en contacto contigo en las próximas 24h laborables."
+            },
+
+            // ----- RUTA COMPRAR -----
+            comprar_tipo_inmueble: {
+                message: "¿Qué tipo de inmueble estás buscando?",
+                options: {
+                    "Vivienda": "comprar_tipo_vivienda"
+                }
+            },
+            comprar_tipo_vivienda: {
+                message: "¿Qué tipo de vivienda estás buscando?",
+                options: {
+                    "Segunda mano": "comprar_finalidad"
+                }
+            },
+            comprar_finalidad: {
+                message: "La vivienda que buscas es para...",
+                options: {
+                    "Vivir": "comprar_situacion",
+                    "Inversión": "comprar_presupuesto_input"
+                }
+            },
+            comprar_situacion: {
+                message: "¿Cuál es tu situación actual?",
+                options: {
+                    "Vivo en vivienda familiar": "comprar_presupuesto_input",
+                    "Vivo de alquiler": "comprar_presupuesto_input",
+                    "Vivo en vivienda propia": "comprar_vender_para_comprar"
+                }
+            },
+            comprar_vender_para_comprar: {
+                message: "¿Necesitas vender para comprar?",
+                options: {
+                    "Sí": "comprar_estado_venta",
+                    "No": "comprar_presupuesto_input"
+                }
+            },
+            comprar_estado_venta: {
+                message: "¿En qué punto está la venta?",
+                options: {
+                    "Falta tasación": "comprar_presupuesto_input",
+                    "Proceso de venta": "comprar_presupuesto_input",
+                    "Arras firmadas": "comprar_presupuesto_input",
+                    "Escrituras firmadas": "comprar_presupuesto_input"
+                }
+            },
+            comprar_presupuesto_input: {
+                message: "¿Tienes un presupuesto aproximado? (p.ej.: 300.000 - 350.000 € o 320.000 €)",
+                input: true,
+                field: "presupuesto"
+            },
+            comprar_compra: {
+                message: "La compra sería...",
+                options: {
+                    "Ahorros": "comprar_barrios_input",
+                    "Hipoteca": "comprar_barrios_input",
+                    "No lo sé": "comprar_barrios_input"
+                }
+            },
+            comprar_barrios_input: {
+                message: "Barrios de interés",
+                input: true,
+                field: "barrios"
+            },
+            comprar_dormitorios: {
+                message: "Dormitorios mínimos",
+                options: {
+                    "1": "comprar_ascensor",
+                    "2": "comprar_ascensor",
+                    "3": "comprar_ascensor",
+                    "4": "comprar_ascensor"
+                }
+            },
+            comprar_ascensor: {
+                message: "Ascensor",
+                options: {
+                    "Imprescindible": "comprar_prioridades_multi",
+                    "2º sin ascensor": "comprar_prioridades_multi",
+                    "3º o superior sin ascensor": "comprar_prioridades_multi",
+                    "Indiferente": "comprar_prioridades_multi"
+                }
+            },
+            comprar_prioridades_multi: {
+                message: "¿Qué priorizas en tu vivienda? (Selecciona hasta 3)",
+                multiSelect: true,
+                options: [
+                    "Luz natural",
+                    "Balcón - Terraza",
+                    "Tranquilidad",
+                    "Conexión - transporte público",
+                    "Reformado",
+                    "Ático",
+                    "Piscina"
+                ],
+                maxSelections: 3,
+                next: "comprar_plazo"
+            },
+            comprar_plazo: {
+                message: "¿Para cuándo te gustaría encontrar vivienda?",
+                options: {
+                    "Ya urgente": "comprar_visitas",
+                    "<3 meses": "comprar_visitas",
+                    "Durante este año": "comprar_visitas",
+                    "Sin prisa": "comprar_visitas"
+                }
+            },
+            comprar_visitas: {
+                message: "¿En qué franja horaria te queda mejor visitar viviendas?",
+                options: {
+                    "Mañana (10h a 13h)": "comprar_contacto",
+                    "Tarde (16h a 19h)": "comprar_contacto"
+                }
+            },
+            comprar_contacto: {
+                message: "Muy bien, podemos añadirte a nuestra lista privada de compradores, y ponerte en contacto con alguno de nuestros comerciales, ¿te parece?",
+                options: {
+                    "Sí, por favor": "comprar_nombre",
+                    "No, gracias": "comprar_fin_no"
+                }
+            },
+            comprar_nombre: {
+                message: "Por favor, escribe tu nombre y apellido:",
+                input: true,
+                field: "nombre_comprar"
+            },
+            comprar_email: {
+                message: "📧 Ahora tu email:",
+                input: true,
+                field: "email_comprar"
+            },
+            comprar_telefono: {
+                message: "📞 Por último, tu teléfono:",
+                input: true,
+                field: "telefono_comprar"
+            },
+            comprar_fin_ok: {
+                message: "Gracias nos pondremos en contacto contigo"
+            },
+            comprar_fin_no: {
+                message: "Perfecto, si cambias de idea aquí estoy."
+            },
+
+            // ----- RUTA VENDER -----
+            vender_inicio: {
+                message: "Genial, ¡estás en el lugar correcto! ¿Te gustaría hacer una valoración aproximada en 1 minuto o prefieres una tasación real con un asesor?",
+                options: {
+                    "Valoración aproximada en 1 minuto": "vender_valoracion",
+                    "Tasación real con asesor": "vender_direccion"
+                }
+            },
+            vender_valoracion: {
+                message: "🔗 Te estamos redirigiendo a la página de valoración...",
+                action: "open_valoracion"
+            },
+            vender_direccion: {
+                message: "¿Dónde está tu propiedad?",
+                options: {
+                    "Madrid": "vender_habitaciones",
+                    "Toledo": "vender_habitaciones",
+                    "Otra ciudad": "vender_otra_ciudad"
+                }
+            },
+            vender_otra_ciudad: {
+                message: "Por favor, escribe el nombre de la ciudad o zona:",
+                input: true,
+                field: "ciudad"
+            },
+            vender_habitaciones: {
+                message: "Número de habitaciones:",
+                options: {
+                    "1": "vender_superficie",
+                    "2": "vender_superficie",
+                    "3 o más": "vender_superficie"
+                }
+            },
+            vender_superficie: {
+                message: "¿Qué superficie aproximada tiene?",
+                options: {
+                    "0-50 m²": "vender_precio_opciones",
+                    "50-100 m²": "vender_precio_opciones",
+                    "100-150 m²": "vender_precio_opciones",
+                    "150-200 m²": "vender_precio_opciones",
+                    "Más de 200 m²": "vender_precio_opciones"
+                }
+            },
+            vender_precio_opciones: {
+                message: "¿Tienes algún precio en mente de venta?",
+                options: {
+                    "Sí": "vender_precio_input",
+                    "No": "vender_autorizacion"
+                }
+            },
+            vender_precio_input: {
+                message: "Por favor, escribe el precio de venta que tienes en mente:",
+                input: true,
+                field: "precio_venta"
+            },
+            vender_autorizacion: {
+                message: "Muy bien 👍 Podemos hacerte una tasación gratuita para que veas el precio de mercado actual. ¿Te parece?",
+                options: {
+                    "Sí, por favor": "vender_privacidad",
+                    "No, gracias": "vender_fin_no"
+                }
+            },
+            vender_privacidad: {
+                message: "Antes de continuar, necesitamos que aceptes nuestra política de privacidad para poder recoger tus datos. ¿Aceptas?",
+                options: {
+                    "Acepto": "vender_nombre",
+                    "No acepto": "vender_fin_no"
+                }
+            },
+            vender_nombre: {
+                message: "Por favor, escribe tu nombre y apellido:",
+                input: true,
+                field: "nombre_vender"
+            },
+            vender_email: {
+                message: "📧 Ahora tu email:",
+                input: true,
+                field: "email_vender"
+            },
+            vender_telefono: {
+                message: "📞 Por último, tu teléfono:",
+                input: true,
+                field: "telefono_vender"
+            },
+            vender_datos: {
+                message: "Perfecto ✅ Hemos recibido tus datos.",
+                options: {
+                    "Continuar": "vender_fin_ok"
+                }
+            },
+            vender_fin_ok: {
+                message: "¡Gracias! Nos pondremos en contacto contigo en las próximas 24h laborables. 🏡"
+            },
+            vender_fin_no: {
+                message: "De acuerdo. Si cambias de idea, aquí estamos para ayudarte. 😊"
+            }
+        };
+
+        let chatCurrentState = "start";
+        let chatUserData = {
+            pregunta: "", nombre: "", email: "", telefono: "",
+            tipo_inmueble: "", tipo_vivienda: "", finalidad: "", situacion: "",
+            vender_para_comprar: "", estado_venta: "", presupuesto: "", tipo_compra: "",
+            barrios: "", dormitorios: "", ascensor: "", prioridades: [], plazo: "", horario: "",
+            nombre_comprar: "", email_comprar: "", telefono_comprar: "",
+            ciudad: "", habitaciones: "", superficie: "", precio_venta: "",
+            autorizacion: "", privacidad: "", nombre_vender: "", email_vender: "", telefono_vender: "",
+            selectedPriorities: []
+        };
+
+        const chatMessagesDiv = document.getElementById("chat-messages");
+        const chatOptionsDiv = document.getElementById("chat-options");
+        const chatbotTrigger = document.getElementById("chatbot-trigger");
+        const chatbotWindow = document.getElementById("chatbot-window");
+        const chatCloseBtn = document.getElementById("chat-close-btn");
+        const chatbotNotification = document.getElementById("chatbot-notification");
+
+        let chatInitialized = false;
+
+        // Toggle del chat
+        chatbotTrigger.addEventListener("click", function() {
+            chatbotWindow.classList.add("active");
+            chatbotNotification.style.display = "none";
+            
+            if (!chatInitialized) {
+                showChatState("start");
+                chatInitialized = true;
+            }
         });
+
+        chatCloseBtn.addEventListener("click", function() {
+            chatbotWindow.classList.remove("active");
+        });
+
+        // Cerrar chat al hacer clic fuera
+        document.addEventListener("click", function(e) {
+            if (!chatbotWindow.contains(e.target) && !chatbotTrigger.contains(e.target)) {
+                chatbotWindow.classList.remove("active");
+            }
+        });
+
+        function addChatMessage(text, sender) {
+            const bubble = document.createElement("div");
+            bubble.className = `chat-bubble ${sender}`;
+            bubble.textContent = text;
+            chatMessagesDiv.appendChild(bubble);
+            chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function isValidPhone(phone) {
+            return /^\d{9}$/.test(phone.replace(/\s/g, ''));
+        }
+
+        function isValidBudget(budget) {
+            return /^[\d\s\.\-€,]+$/.test(budget) && budget.replace(/[^\d]/g, '').length > 0;
+        }
+
+        function openValoracionPage() {
+            window.open('https://betterplaceapp.com/valorar/pisofacil-net/u/11015?locale=es', '_blank');
+        }
+
+        function showChatState(stateName) {
+            const state = chatDiagram[stateName];
+            addChatMessage(state.message, "bot");
+            chatOptionsDiv.innerHTML = "";
+            chatUserData.selectedPriorities = [];
+
+            if (state.action === "open_valoracion") {
+                setTimeout(() => openValoracionPage(), 1000);
+                setTimeout(() => {
+                    const btn = document.createElement("button");
+                    btn.className = "chat-option-btn";
+                    btn.textContent = "Continuar en el chat";
+                    btn.onclick = () => showChatState("start");
+                    chatOptionsDiv.appendChild(btn);
+                }, 1500);
+                return;
+            }
+
+            if (state.multiSelect) {
+                const container = document.createElement("div");
+                container.className = "chat-multi-select-container";
+
+                state.options.forEach(option => {
+                    const btn = document.createElement("button");
+                    btn.className = "chat-multi-select-btn";
+                    btn.textContent = option;
+                    btn.onclick = () => {
+                        if (btn.classList.contains("selected")) {
+                            btn.classList.remove("selected");
+                            const index = chatUserData.selectedPriorities.indexOf(option);
+                            if (index > -1) chatUserData.selectedPriorities.splice(index, 1);
+                        } else {
+                            if (chatUserData.selectedPriorities.length < state.maxSelections) {
+                                btn.classList.add("selected");
+                                chatUserData.selectedPriorities.push(option);
+                            }
+                        }
+                    };
+                    container.appendChild(btn);
+                });
+
+                const sendBtn = document.createElement("button");
+                sendBtn.className = "chat-send-selection-btn";
+                sendBtn.innerHTML = "📤 Enviar selección";
+                sendBtn.onclick = () => {
+                    if (chatUserData.selectedPriorities.length > 0) {
+                        addChatMessage(chatUserData.selectedPriorities.join(", "), "user");
+                        chatUserData.prioridades = chatUserData.selectedPriorities;
+                        setTimeout(() => showChatState(state.next), 400);
+                    }
+                };
+                container.appendChild(sendBtn);
+                chatOptionsDiv.appendChild(container);
+
+            } else if (state.input) {
+                const inputContainer = document.createElement("div");
+                inputContainer.className = "chat-input-container";
+
+                const input = document.createElement("input");
+                input.type = "text";
+                input.className = "chat-text-input";
+
+                if (state.field === "presupuesto") {
+                    input.placeholder = "Ej: 300.000 - 350.000 €";
+                } else if (state.field === "barrios") {
+                    input.placeholder = "Ej: Centro, Norte...";
+                } else if (state.field === "precio_venta") {
+                    input.placeholder = "Ej: 250.000 €";
+                } else {
+                    input.placeholder = "Escribe aquí...";
+                }
+
+                const sendBtn = document.createElement("button");
+                sendBtn.className = "chat-send-btn";
+                sendBtn.textContent = "Enviar";
+
+                const errorDiv = document.createElement("div");
+                errorDiv.className = "chat-error-message";
+
+                sendBtn.onclick = () => {
+                    const userInput = input.value.trim();
+                    errorDiv.textContent = "";
+
+                    if (userInput) {
+                        let isValid = true;
+
+                        if (state.field === "email" && !isValidEmail(userInput)) {
+                            errorDiv.textContent = "❌ Por favor, introduce un email válido";
+                            isValid = false;
+                        } else if (state.field === "telefono" && !isValidPhone(userInput)) {
+                            errorDiv.textContent = "❌ El teléfono debe tener 9 dígitos";
+                            isValid = false;
+                        } else if (state.field === "email_comprar" && !isValidEmail(userInput)) {
+                            errorDiv.textContent = "❌ Por favor, introduce un email válido";
+                            isValid = false;
+                        } else if (state.field === "telefono_comprar" && !isValidPhone(userInput)) {
+                            errorDiv.textContent = "❌ El teléfono debe tener 9 dígitos";
+                            isValid = false;
+                        } else if (state.field === "email_vender" && !isValidEmail(userInput)) {
+                            errorDiv.textContent = "❌ Por favor, introduce un email válido";
+                            isValid = false;
+                        } else if (state.field === "telefono_vender" && !isValidPhone(userInput)) {
+                            errorDiv.textContent = "❌ El teléfono debe tener 9 dígitos";
+                            isValid = false;
+                        } else if (state.field === "presupuesto" && !isValidBudget(userInput)) {
+                            errorDiv.textContent = "❌ Introduce un presupuesto válido";
+                            isValid = false;
+                        }
+
+                        if (isValid) {
+                            addChatMessage(userInput, "user");
+                            if (state.field) chatUserData[state.field] = userInput;
+
+                            let nextState;
+                            if (stateName === "pregunta_escribir") nextState = "pregunta_recibida";
+                            else if (stateName === "pregunta_nombre") nextState = "pregunta_email";
+                            else if (stateName === "pregunta_email") nextState = "pregunta_telefono";
+                            else if (stateName === "vender_otra_ciudad") nextState = "vender_habitaciones";
+                            else if (stateName === "vender_precio_input") nextState = "vender_autorizacion";
+                            else if (stateName === "vender_nombre") nextState = "vender_email";
+                            else if (stateName === "vender_email") nextState = "vender_telefono";
+                            else if (stateName === "comprar_nombre") nextState = "comprar_email";
+                            else if (stateName === "comprar_email") nextState = "comprar_telefono";
+                            else if (stateName === "comprar_telefono") nextState = "comprar_fin_ok";
+                            else if (stateName === "comprar_presupuesto_input") nextState = "comprar_compra";
+                            else if (stateName === "comprar_barrios_input") nextState = "comprar_dormitorios";
+                            else if (stateName === "vender_telefono") {
+                                setTimeout(() => {
+                                    addChatMessage(`📋 Resumen de tu propiedad:\n\nUbicación: ${chatUserData.ciudad}\nHabitaciones: ${chatUserData.habitaciones}\nSuperficie: ${chatUserData.superficie}\nPrecio estimado: ${chatUserData.precio_venta || 'Por determinar'}\nNombre: ${chatUserData.nombre_vender}\nEmail: ${chatUserData.email_vender}\nTeléfono: ${chatUserData.telefono_vender}`, "bot");
+                                    setTimeout(() => showChatState("vender_datos"), 1000);
+                                }, 400);
+                                return;
+                            } else if (stateName === "pregunta_telefono") {
+                                setTimeout(() => {
+                                    addChatMessage(`📋 Resumen de tu consulta:\n\nPregunta: ${chatUserData.pregunta}\nNombre: ${chatUserData.nombre}\nEmail: ${chatUserData.email}\nTeléfono: ${chatUserData.telefono}`, "bot");
+                                    setTimeout(() => showChatState("pregunta_final"), 1000);
+                                }, 400);
+                                return;
+                            }
+
+                            setTimeout(() => showChatState(nextState), 400);
+                        }
+                    } else {
+                        errorDiv.textContent = "❌ Por favor, escribe tu respuesta";
+                    }
+                };
+
+                input.onkeypress = (e) => { if (e.key === 'Enter') sendBtn.click(); };
+
+                inputContainer.appendChild(input);
+                inputContainer.appendChild(sendBtn);
+                chatOptionsDiv.appendChild(inputContainer);
+                chatOptionsDiv.appendChild(errorDiv);
+                input.focus();
+
+            } else if (state.options) {
+                Object.entries(state.options).forEach(([label, nextState]) => {
+                    const btn = document.createElement("button");
+                    btn.className = "chat-option-btn";
+                    btn.textContent = label;
+                    btn.onclick = () => {
+                        // Guardar selecciones
+                        if (stateName === "comprar_tipo_inmueble") chatUserData.tipo_inmueble = label;
+                        else if (stateName === "comprar_tipo_vivienda") chatUserData.tipo_vivienda = label;
+                        else if (stateName === "comprar_finalidad") chatUserData.finalidad = label;
+                        else if (stateName === "comprar_situacion") chatUserData.situacion = label;
+                        else if (stateName === "comprar_vender_para_comprar") chatUserData.vender_para_comprar = label;
+                        else if (stateName === "comprar_estado_venta") chatUserData.estado_venta = label;
+                        else if (stateName === "comprar_compra") chatUserData.tipo_compra = label;
+                        else if (stateName === "comprar_dormitorios") chatUserData.dormitorios = label;
+                        else if (stateName === "comprar_ascensor") chatUserData.ascensor = label;
+                        else if (stateName === "comprar_plazo") chatUserData.plazo = label;
+                        else if (stateName === "comprar_visitas") chatUserData.horario = label;
+                        else if (stateName === "vender_direccion") chatUserData.ciudad = label;
+                        else if (stateName === "vender_habitaciones") chatUserData.habitaciones = label;
+                        else if (stateName === "vender_superficie") chatUserData.superficie = label;
+                        else if (stateName === "vender_precio_opciones") chatUserData.tiene_precio = label;
+                        else if (stateName === "vender_autorizacion") chatUserData.autorizacion = label;
+                        else if (stateName === "vender_privacidad") chatUserData.privacidad = label;
+
+                        handleChatOption(label, nextState);
+                    };
+                    chatOptionsDiv.appendChild(btn);
+                });
+            } else if (state.next) {
+                setTimeout(() => showChatState(state.next), 1000);
+            } else {
+                const p = document.createElement("div");
+                p.className = "chat-no-options";
+                p.textContent = "Conversación finalizada.";
+                chatOptionsDiv.appendChild(p);
+            }
+
+            chatCurrentState = stateName;
+
+            // Envío de emails
+            if (stateName === "pregunta_final") {
+                emailjs.send('service_efe0m0e', 'template_48nzy7e', {
+                    tipo: "Consulta",
+                    pregunta: chatUserData.pregunta,
+                    nombre: chatUserData.nombre,
+                    email: chatUserData.email,
+                    telefono: chatUserData.telefono
+                }).then(r => console.log('Email enviado (consulta):', r.status))
+                  .catch(e => console.error('Error:', e));
+            }
+
+            if (stateName === "comprar_fin_ok") {
+                emailjs.send('service_efe0m0e', 'template_48nzy7e', {
+                    tipo: "Compra",
+                    tipo_inmueble: chatUserData.tipo_inmueble,
+                    tipo_vivienda: chatUserData.tipo_vivienda,
+                    finalidad: chatUserData.finalidad,
+                    situacion: chatUserData.situacion,
+                    vender_para_comprar: chatUserData.vender_para_comprar,
+                    estado_venta: chatUserData.estado_venta,
+                    presupuesto: chatUserData.presupuesto,
+                    tipo_compra: chatUserData.tipo_compra,
+                    barrios: chatUserData.barrios,
+                    dormitorios: chatUserData.dormitorios,
+                    ascensor: chatUserData.ascensor,
+                    prioridades: chatUserData.prioridades.join(", "),
+                    plazo: chatUserData.plazo,
+                    horario: chatUserData.horario,
+                    nombre: chatUserData.nombre_comprar,
+                    email: chatUserData.email_comprar,
+                    telefono: chatUserData.telefono_comprar
+                }).then(r => console.log('Email enviado (compra):', r.status))
+                  .catch(e => console.error('Error:', e));
+            }
+
+            if (stateName === "vender_fin_ok") {
+                emailjs.send('service_efe0m0e', 'template_48nzy7e', {
+                    tipo: "Venta",
+                    ciudad: chatUserData.ciudad,
+                    habitaciones: chatUserData.habitaciones,
+                    superficie: chatUserData.superficie,
+                    precio: chatUserData.precio_venta,
+                    tiene_precio: chatUserData.tiene_precio,
+                    autorizacion: chatUserData.autorizacion,
+                    privacidad: chatUserData.privacidad,
+                    nombre: chatUserData.nombre_vender,
+                    email: chatUserData.email_vender,
+                    telefono: chatUserData.telefono_vender
+                }).then(r => console.log('Email enviado (venta):', r.status))
+                  .catch(e => console.error('Error:', e));
+            }
+        }
+
+        function handleChatOption(label, nextState) {
+            addChatMessage(label, "user");
+            setTimeout(() => showChatState(nextState), 400);
+        }
     </script>
 </body>
 </html>
